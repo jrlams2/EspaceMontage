@@ -17,3 +17,6 @@ projets/*/film/stills/
 projets/*/film/out/
 projets/*/video/.hyperframes/
 node_modules/
+projets/*/blender/rendu/
+projets/*/*/.hyperframes/
+*.log
