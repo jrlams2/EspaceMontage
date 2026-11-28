@@ -56,3 +56,8 @@ Toute vidéo de la chaîne suit le skill `video-chaine`. Idées : `chaine/idees.
 - UI SFX : 936 sons d'interface CC0 dans `.outils/uisfx/node_modules/uisfx/sounds/<pack>/<nom>.ogg`.
 - Openverse : `scripts/openverse.py "whoosh" [--prendre N] [--musique] [--cc-by]` ; crédits dans `assets/CREDITS.md`.
 - Whisper : installation annulée par l'utilisateur le 2026-11-24 ; ne pas télécharger de modèle sans sa demande. Caler le montage par un autre moyen (minutage ElevenLabs, silences ffmpeg).
+
+## Publication (YouTube, Shorts, TikTok)
+- Via Postiz (plugin `postiz` + CLI `postiz`) ; clé `POSTIZ_API_KEY` dans `.env` (charger avec `set -a; . ./.env; set +a`).
+- **Jamais de publication ni de programmation sans accord explicite de l'utilisateur pour CETTE vidéo** : montrer d'abord titre, description, hashtags, plateforme, date et visibilité, puis attendre « ok ».
+- Textes : reprendre `projets/<slug>/publication.md`. Cocher le label contenu IA quand la plateforme le demande.
