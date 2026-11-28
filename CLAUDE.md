@@ -47,7 +47,7 @@ Courts films entièrement en code, dans un style de bibliothèque (pas pour mont
 Toute vidéo de la chaîne suit le skill `video-chaine`. Idées : `chaine/idees.md` ; historique et statistiques : `chaine/journal.md`.
 
 ## Voix off
-- **Voix de la chaîne : « gemininotebook » (id `4FW3vRxdhYTJw7o8apma`), toujours, sauf si l'utilisateur demande d'en changer.**
+- **L'utilisateur génère lui-même la voix (ElevenLabs, voix « gemininotebook ») et la dépose dans `projets/<slug>/audio/`. Ne pas la générer via l'API sauf demande explicite.** Lui donner le script prêt à coller.
 - ElevenLabs (abonnement Creator) : `scripts/voix.py --voix` liste les voix ; `scripts/voix.py projets/<slug>/voix.txt --voix-id ID` crée `voix.mp3`, `voix.timing.json` (minutage par caractère) et `voix.srt`. Clé dans `.env` (jamais dans git, jamais affichée). Annoncer le nombre de caractères avant de générer : chaque génération consomme le quota.
 - Caler sous-titres et images sur `voix.timing.json` plutôt que sur les silences.
 

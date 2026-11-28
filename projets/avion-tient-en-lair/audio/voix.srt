@@ -1,0 +1,352 @@
+1
+00:00:00,000 --> 00:00:01,486
+Cet avion pèse plus de soixante-dix
+
+2
+00:00:01,508 --> 00:00:01,800
+tonnes.
+
+3
+00:00:01,834 --> 00:00:02,322
+Et pourtant,
+
+4
+00:00:02,379 --> 00:00:02,936
+il vole.
+
+5
+00:00:03,262 --> 00:00:04,469
+On t'a sûrement expliqué pourquoi à
+
+6
+00:00:04,504 --> 00:00:04,887
+l'école.
+
+7
+00:00:05,003 --> 00:00:05,689
+Mauvaise nouvelle :
+
+8
+00:00:05,769 --> 00:00:06,373
+c'était faux.
+
+9
+00:00:06,652 --> 00:00:07,697
+L'explication classique,
+
+10
+00:00:07,732 --> 00:00:08,707
+c'est que l'air du dessus de
+
+11
+00:00:08,753 --> 00:00:10,031
+l'aile fait un chemin plus long.
+
+12
+00:00:10,205 --> 00:00:11,262
+Alors il doit aller plus vite,
+
+13
+00:00:11,295 --> 00:00:12,608
+pour retrouver l'air du dessous,
+
+14
+00:00:12,887 --> 00:00:13,385
+à l'arrière,
+
+15
+00:00:13,409 --> 00:00:14,128
+au même moment.
+
+16
+00:00:14,454 --> 00:00:15,627
+Sauf que rien n'oblige l'air à
+
+17
+00:00:15,673 --> 00:00:16,254
+se retrouver.
+
+18
+00:00:16,289 --> 00:00:16,672
+En vrai,
+
+19
+00:00:16,740 --> 00:00:18,286
+l'air du dessus arrive même avant.
+
+20
+00:00:18,460 --> 00:00:19,690
+Alors construisons une aile.
+
+21
+00:00:19,806 --> 00:00:20,724
+Étape par étape.
+
+22
+00:00:20,932 --> 00:00:21,617
+Étape un :
+
+23
+00:00:21,734 --> 00:00:22,605
+une simple planche,
+
+24
+00:00:22,663 --> 00:00:23,266
+bien à plat.
+
+25
+00:00:23,359 --> 00:00:24,010
+Elle fend l'air.
+
+26
+00:00:24,056 --> 00:00:24,891
+Elle ne porte rien.
+
+27
+00:00:25,100 --> 00:00:25,681
+Étape deux :
+
+28
+00:00:25,797 --> 00:00:26,564
+on lève un peu le nez
+
+29
+00:00:26,586 --> 00:00:27,143
+de la planche.
+
+30
+00:00:27,260 --> 00:00:28,155
+C'est l'angle d'attaque.
+
+31
+00:00:28,246 --> 00:00:28,711
+Maintenant,
+
+32
+00:00:28,827 --> 00:00:29,919
+la planche pousse l'air vers le
+
+33
+00:00:29,966 --> 00:00:30,163
+bas.
+
+34
+00:00:30,243 --> 00:00:31,405
+Et quand tu pousses l'air vers
+
+35
+00:00:31,428 --> 00:00:31,811
+le bas...
+
+36
+00:00:31,961 --> 00:00:33,064
+l'air te pousse vers le haut.
+
+37
+00:00:33,308 --> 00:00:34,853
+C'est la troisième loi de Newton.
+
+38
+00:00:35,097 --> 00:00:35,735
+Étape trois :
+
+39
+00:00:35,781 --> 00:00:36,734
+on courbe la planche.
+
+40
+00:00:36,942 --> 00:00:37,941
+L'air du dessus colle à la
+
+41
+00:00:38,000 --> 00:00:38,359
+courbe,
+
+42
+00:00:38,383 --> 00:00:39,798
+et il est dévié encore plus
+
+43
+00:00:39,856 --> 00:00:40,356
+vers le bas.
+
+44
+00:00:40,564 --> 00:00:41,354
+Au-dessus de l'aile,
+
+45
+00:00:41,401 --> 00:00:42,319
+la pression baisse.
+
+46
+00:00:42,435 --> 00:00:42,969
+En dessous,
+
+47
+00:00:43,003 --> 00:00:43,548
+elle monte.
+
+48
+00:00:44,060 --> 00:00:45,360
+La pression et l'air poussé vers
+
+49
+00:00:45,384 --> 00:00:45,825
+le bas,
+
+50
+00:00:46,033 --> 00:00:47,195
+ce ne sont pas deux explications
+
+51
+00:00:47,218 --> 00:00:47,636
+rivales :
+
+52
+00:00:47,752 --> 00:00:48,890
+ce sont les deux faces du
+
+53
+00:00:48,948 --> 00:00:49,691
+même phénomène.
+
+54
+00:00:50,015 --> 00:00:51,026
+Mais il y a un problème.
+
+55
+00:00:51,304 --> 00:00:52,710
+Pour soulever soixante-dix tonnes,
+
+56
+00:00:52,838 --> 00:00:54,451
+il faut dévier énormément d'air.
+
+57
+00:00:54,695 --> 00:00:55,926
+Donc il faut de la vitesse.
+
+58
+00:00:56,436 --> 00:00:57,191
+Étape quatre :
+
+59
+00:00:57,517 --> 00:00:58,143
+les moteurs.
+
+60
+00:00:58,654 --> 00:01:00,012
+L'avion accélère sur la piste,
+
+61
+00:01:00,106 --> 00:01:01,441
+jusqu'à près de deux cent quatre-vingts
+
+62
+00:01:01,463 --> 00:01:02,323
+kilomètres heure.
+
+63
+00:01:02,926 --> 00:01:03,634
+Étape cinq :
+
+64
+00:01:03,704 --> 00:01:05,040
+pour décoller et atterrir,
+
+65
+00:01:05,191 --> 00:01:06,212
+l'avion sort ses volets.
+
+66
+00:01:06,816 --> 00:01:07,780
+L'aile devient plus grande,
+
+67
+00:01:07,814 --> 00:01:08,453
+et plus courbée.
+
+68
+00:01:08,500 --> 00:01:09,358
+Elle porte plus,
+
+69
+00:01:09,451 --> 00:01:10,334
+même à basse vitesse.
+
+70
+00:01:10,507 --> 00:01:10,983
+Et voilà.
+
+71
+00:01:11,424 --> 00:01:12,006
+Pas de magie.
+
+72
+00:01:12,516 --> 00:01:13,990
+Juste une aile qui pousse énormément
+
+73
+00:01:14,013 --> 00:01:14,710
+d'air vers le bas.
+
+74
+00:01:14,954 --> 00:01:15,337
+D'ailleurs,
+
+75
+00:01:15,408 --> 00:01:16,986
+si l'explication de l'école était vraie,
+
+76
+00:01:17,021 --> 00:01:18,275
+aucun avion ne pourrait voler sur
+
+77
+00:01:18,310 --> 00:01:18,576
+le dos.
+
+78
+00:01:18,599 --> 00:01:19,075
+Et pourtant,
+
+79
+00:01:19,146 --> 00:01:20,435
+les avions de voltige le font.
+
+80
+00:01:20,876 --> 00:01:21,200
+Alors,
+
+81
+00:01:21,375 --> 00:01:21,700
+toi,
+
+82
+00:01:21,816 --> 00:01:22,373
+tu y croyais,
+
+83
+00:01:22,420 --> 00:01:23,325
+à la théorie du chemin plus
+
+84
+00:01:23,349 --> 00:01:23,569
+long ?
+
+85
+00:01:23,719 --> 00:01:24,567
+Dis-le en commentaire.
+
+86
+00:01:24,950 --> 00:01:25,647
+Et abonne-toi :
+
+87
+00:01:25,775 --> 00:01:26,471
+la prochaine fois,
+
+88
+00:01:26,507 --> 00:01:27,540
+on construit un pont.
+

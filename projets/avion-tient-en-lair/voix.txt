@@ -1,0 +1,25 @@
+Cet avion pèse plus de soixante-dix tonnes. Et pourtant, il vole.
+On t'a sûrement expliqué pourquoi à l'école. Mauvaise nouvelle : c'était faux.
+
+L'explication classique, c'est que l'air du dessus de l'aile fait un chemin plus long. Alors il doit aller plus vite, pour retrouver l'air du dessous, à l'arrière, au même moment.
+Sauf que rien n'oblige l'air à se retrouver. En vrai, l'air du dessus arrive même avant.
+
+Alors construisons une aile. Étape par étape.
+
+Étape un : une simple planche, bien à plat. Elle fend l'air. Elle ne porte rien.
+
+Étape deux : on lève un peu le nez de la planche. C'est l'angle d'attaque. Maintenant, la planche pousse l'air vers le bas. Et quand tu pousses l'air vers le bas... l'air te pousse vers le haut. C'est la troisième loi de Newton.
+
+Étape trois : on courbe la planche. L'air du dessus colle à la courbe, et il est dévié encore plus vers le bas. Au-dessus de l'aile, la pression baisse. En dessous, elle monte. La pression et l'air poussé vers le bas, ce ne sont pas deux explications rivales : ce sont les deux faces du même phénomène.
+
+Mais il y a un problème. Pour soulever soixante-dix tonnes, il faut dévier énormément d'air. Donc il faut de la vitesse.
+
+Étape quatre : les moteurs. L'avion accélère sur la piste, jusqu'à près de deux cent quatre-vingts kilomètres heure.
+
+Étape cinq : pour décoller et atterrir, l'avion sort ses volets. L'aile devient plus grande, et plus courbée. Elle porte plus, même à basse vitesse.
+
+Et voilà. Pas de magie. Juste une aile qui pousse énormément d'air vers le bas.
+
+D'ailleurs, si l'explication de l'école était vraie, aucun avion ne pourrait voler sur le dos. Et pourtant, les avions de voltige le font.
+
+Alors, toi, tu y croyais, à la théorie du chemin plus long ? Dis-le en commentaire. Et abonne-toi : la prochaine fois, on construit un pont.

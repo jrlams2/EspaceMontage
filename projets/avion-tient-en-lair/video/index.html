@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #9fd3ff; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #word { position: absolute; left: 120px; width: 780px; top: 1060px; text-align: center;
+    font-family: "Archivo Black", sans-serif; font-size: 104px; line-height: 1; color: #fff;
+    -webkit-text-stroke: 14px #10223a; paint-order: stroke fill; letter-spacing: .01em; }
+  #word.hot { color: #FF6B2C; }
+  #label { position: absolute; left: 120px; width: 780px; top: 330px; text-align: center;
+    font-family: "League Gothic", sans-serif; font-size: 150px; line-height: .9; color: #FF6B2C;
+    -webkit-text-stroke: 10px #fff; paint-order: stroke fill; text-transform: uppercase; }
+  #sub { display: block; font-size: 64px; color: #10223a; -webkit-text-stroke: 8px #fff; margin-top: 8px; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #step { position: absolute; left: 120px; top: 300px; font-family: "Archivo Black", sans-serif; font-size: 40px;
+    color: #10223a; background: #fff; border-radius: 30px; padding: 10px 26px; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="97" data-width="1080" data-height="1920">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="step">ÉTAPE 1</div>
+  <div id="label"></div>
+  <div id="word"></div>
+  <div id="flash"></div>
+  <audio id="voix" src="assets/voix.mp3" data-start="0" data-duration="95.2" data-track-index="4" data-volume="1"></audio>
+  <audio id="music" src="assets/music.mp3" data-start="0" data-duration="97" data-track-index="5" data-volume="0.16"></audio>
+  <audio id="s1" src="assets/whoosh.wav" data-start="9.61" data-duration="1.4" data-track-index="6" data-volume="0.5"></audio>
+  <audio id="s2" src="assets/whoosh.wav" data-start="21.43" data-duration="1.4" data-track-index="6" data-volume="0.5"></audio>
+  <audio id="s3" src="assets/whoosh.wav" data-start="63.18" data-duration="1.4" data-track-index="6" data-volume="0.5"></audio>
+  <audio id="s4" src="assets/whoosh.wav" data-start="80.44" data-duration="1.4" data-track-index="6" data-volume="0.5"></audio>
+  <audio id="s5" src="assets/boom.wav" data-start="7.84" data-duration="0.37" data-track-index="7" data-volume="0.7"></audio>
+  <audio id="s6" src="assets/boom.wav" data-start="39.22" data-duration="0.37" data-track-index="7" data-volume="0.6"></audio>
+  <audio id="s7" src="assets/boom.wav" data-start="77.18" data-duration="0.37" data-track-index="7" data-volume="0.7"></audio>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 97 }); window.__timelines["main"] = tl;
+</script>
+<script type="module">
+import * as THREE from "./assets/lib/three.module.js";
+const W = 1080, H = 1920;
+const MOTS = [["Cet", 0.0, 0.21], ["avion", 0.27, 0.49], ["pèse", 0.53, 0.71], ["plus", 0.73, 0.85], ["de", 0.87, 0.94], ["soixante-dix", 0.99, 1.49], ["tonnes.", 1.51, 1.8], ["Et", 1.83, 1.93], ["pourtant,", 1.96, 2.32], ["il", 2.38, 2.53], ["vole.", 2.6, 2.94], ["On", 3.26, 3.37], ["t'a", 3.4, 3.47], ["sûrement", 3.52, 3.79], ["expliqué", 3.83, 4.14], ["pourquoi", 4.18, 4.42], ["à", 4.45, 4.47], ["l'école.", 4.5, 4.89], ["Mauvaise", 5.0, 5.28], ["nouvelle", 5.31, 5.6], [":", 5.64, 5.69], ["c'était", 5.77, 6.04], ["faux.", 6.08, 6.37], ["L'explication", 6.65, 7.21], ["classique,", 7.23, 7.7], ["c'est", 7.73, 7.89], ["que", 7.92, 8.0], ["l'air", 8.05, 8.21], ["du", 8.26, 8.32], ["dessus", 8.37, 8.62], ["de", 8.64, 8.71], ["l'aile", 8.75, 8.97], ["fait", 9.04, 9.22], ["un", 9.28, 9.32], ["chemin", 9.36, 9.61], ["plus", 9.64, 9.79], ["long.", 9.81, 10.03], ["Alors", 10.21, 10.45], ["il", 10.47, 10.52], ["doit", 10.55, 10.68], ["aller", 10.73, 10.86], ["plus", 10.88, 11.02], ["vite,", 11.04, 11.26], ["pour", 11.3, 11.44], ["retrouver", 11.49, 11.83], ["l'air", 11.85, 12.01], ["du", 12.05, 12.12], ["dessous,", 12.17, 12.61], ["à", 12.89, 12.93], ["l'arrière,", 12.99, 13.39], ["au", 13.41, 13.51], ["même", 13.56, 13.73], ["moment.", 13.76, 14.13], ["Sauf", 14.45, 14.63], ["que", 14.68, 14.74], ["rien", 14.79, 15.0], ["n'oblige", 15.02, 15.34], ["l'air", 15.37, 15.56], ["à", 15.6, 15.63], ["se", 15.67, 15.76], ["retrouver.", 15.79, 16.25], ["En", 16.29, 16.43], ["vrai,", 16.45, 16.67], ["l'air", 16.74, 16.92], ["du", 16.96, 17.03], ["dessus", 17.07, 17.37], ["arrive", 17.4, 17.67], ["même", 17.69, 17.86], ["avant.", 17.9, 18.29], ["Alors", 18.46, 18.7], ["construisons", 18.73, 19.2], ["une", 19.26, 19.4], ["aile.", 19.42, 19.69], ["Étape", 19.81, 20.18], ["par", 20.2, 20.34], ["étape.", 20.4, 20.72], ["Étape", 20.93, 21.32], ["un", 21.36, 21.48], [":", 21.57, 21.62], ["une", 21.73, 21.9], ["simple", 21.94, 22.21], ["planche,", 22.25, 22.61], ["bien", 22.66, 22.88], ["à", 22.94, 22.96], ["plat.", 23.0, 23.27], ["Elle", 23.36, 23.52], ["fend", 23.56, 23.72], ["l'air.", 23.74, 24.01], ["Elle", 24.06, 24.18], ["ne", 24.21, 24.28], ["porte", 24.32, 24.57], ["rien.", 24.61, 24.89], ["Étape", 25.1, 25.44], ["deux", 25.46, 25.6], [":", 25.66, 25.68], ["on", 25.8, 25.9], ["lève", 25.95, 26.1], ["un", 26.12, 26.17], ["peu", 26.22, 26.32], ["le", 26.36, 26.43], ["nez", 26.47, 26.56], ["de", 26.59, 26.63], ["la", 26.68, 26.74], ["planche.", 26.77, 27.14], ["C'est", 27.26, 27.45], ["l'angle", 27.47, 27.71], ["d'attaque.", 27.75, 28.16], ["Maintenant,", 28.25, 28.71], ["la", 28.83, 28.92], ["planche", 28.98, 29.25], ["pousse", 29.28, 29.49], ["l'air", 29.51, 29.68], ["vers", 29.72, 29.85], ["le", 29.87, 29.92], ["bas.", 29.97, 30.16], ["Et", 30.24, 30.37], ["quand", 30.43, 30.59], ["tu", 30.63, 30.72], ["pousses", 30.77, 31.03], ["l'air", 31.06, 31.22], ["vers", 31.28, 31.41], ["le", 31.43, 31.49], ["bas...", 31.54, 31.81], ["l'air", 31.96, 32.15], ["te", 32.21, 32.28], ["pousse", 32.33, 32.53], ["vers", 32.57, 32.68], ["le", 32.7, 32.77], ["haut.", 32.83, 33.06], ["C'est", 33.31, 33.48], ["la", 33.51, 33.56], ["troisième", 33.63, 34.06], ["loi", 34.09, 34.23], ["de", 34.27, 34.33], ["Newton.", 34.39, 34.85], ["Étape", 35.1, 35.4], ["trois", 35.42, 35.64], [":", 35.7, 35.74], ["on", 35.78, 35.92], ["courbe", 35.99, 36.19], ["la", 36.21, 36.27], ["planche.", 36.32, 36.73], ["L'air", 36.94, 37.12], ["du", 37.16, 37.24], ["dessus", 37.28, 37.58], ["colle", 37.6, 37.79], ["à", 37.81, 37.84], ["la", 37.88, 37.94], ["courbe,", 38.0, 38.36], ["et", 38.38, 38.52], ["il", 38.55, 38.59], ["est", 38.66, 38.73], ["dévié", 38.78, 39.18], ["encore", 39.25, 39.59], ["plus", 39.61, 39.8], ["vers", 39.86, 40.01], ["le", 40.03, 40.09], ["bas.", 40.14, 40.36], ["Au-dessus", 40.56, 40.98], ["de", 41.01, 41.06], ["l'aile,", 41.12, 41.35], ["la", 41.4, 41.49], ["pression", 41.54, 41.89], ["baisse.", 41.95, 42.32], ["En", 42.44, 42.56], ["dessous,", 42.62, 42.97], ["elle", 43.0, 43.17], ["monte.", 43.19, 43.55], ["La", 44.06, 44.18], ["pression", 44.23, 44.57], ["et", 44.63, 44.68], ["l'air", 44.71, 44.87], ["poussé", 44.95, 45.2], ["vers", 45.24, 45.36], ["le", 45.38, 45.44], ["bas,", 45.49, 45.83], ["ce", 46.03, 46.12], ["ne", 46.15, 46.2], ["sont", 46.22, 46.35], ["pas", 46.37, 46.49], ["deux", 46.53, 46.67], ["explications", 46.72, 47.2], ["rivales", 47.22, 47.59], [":", 47.61, 47.64], ["ce", 47.75, 47.83], ["sont", 47.88, 48.01], ["les", 48.03, 48.13], ["deux", 48.19, 48.34], ["faces", 48.39, 48.69], ["du", 48.75, 48.89], ["même", 48.95, 49.12], ["phénomène.", 49.15, 49.69], ["Mais", 50.02, 50.17], ["il", 50.21, 50.27], ["y", 50.32, 50.34], ["a", 50.36, 50.39], ["un", 50.46, 50.52], ["problème.", 50.56, 51.03], ["Pour", 51.3, 51.48], ["soulever", 51.52, 51.88], ["soixante-dix", 51.92, 52.38], ["tonnes,", 52.42, 52.71], ["il", 52.84, 52.94], ["faut", 53.0, 53.15], ["dévier", 53.19, 53.51], ["énormément", 53.58, 54.09], ["d'air.", 54.12, 54.45], ["Donc", 54.7, 54.9], ["il", 54.99, 55.04], ["faut", 55.1, 55.22], ["de", 55.24, 55.3], ["la", 55.33, 55.38], ["vitesse.", 55.41, 55.93], ["Étape", 56.44, 56.75], ["quatre", 56.77, 57.06], [":", 57.13, 57.19], ["les", 57.52, 57.63], ["moteurs.", 57.66, 58.14], ["L'avion", 58.65, 58.97], ["accélère", 59.03, 59.4], ["sur", 59.42, 59.51], ["la", 59.54, 59.59], ["piste,", 59.64, 60.01], ["jusqu'à", 60.11, 60.35], ["près", 60.37, 60.52], ["de", 60.55, 60.6], ["deux", 60.66, 60.79], ["cent", 60.81, 60.97], ["quatre-vingts", 61.01, 61.44], ["kilomètres", 61.46, 61.96], ["heure.", 62.01, 62.32], ["Étape", 62.93, 63.24], ["cinq", 63.26, 63.48], [":", 63.6, 63.63], ["pour", 63.7, 63.87], ["décoller", 63.92, 64.28], ["et", 64.34, 64.44], ["atterrir,", 64.49, 65.04], ["l'avion", 65.19, 65.5], ["sort", 65.57, 65.72], ["ses", 65.75, 65.84], ["volets.", 65.86, 66.21], ["L'aile", 66.82, 67.04], ["devient", 67.06, 67.28], ["plus", 67.3, 67.42], ["grande,", 67.44, 67.78], ["et", 67.81, 67.91], ["plus", 67.94, 68.06], ["courbée.", 68.08, 68.45], ["Elle", 68.5, 68.65], ["porte", 68.67, 68.91], ["plus,", 68.94, 69.36], ["même", 69.45, 69.63], ["à", 69.65, 69.67], ["basse", 69.69, 69.86], ["vitesse.", 69.88, 70.33], ["Et", 70.51, 70.62], ["voilà.", 70.66, 70.98], ["Pas", 71.42, 71.56], ["de", 71.59, 71.63], ["magie.", 71.68, 72.01], ["Juste", 72.52, 72.77], ["une", 72.83, 72.97], ["aile", 72.99, 73.1], ["qui", 73.13, 73.22], ["pousse", 73.27, 73.47], ["énormément", 73.52, 73.99], ["d'air", 74.01, 74.17], ["vers", 74.21, 74.35], ["le", 74.37, 74.43], ["bas.", 74.48, 74.71], ["D'ailleurs,", 74.95, 75.34], ["si", 75.41, 75.51], ["l'explication", 75.56, 76.06], ["de", 76.08, 76.13], ["l'école", 76.16, 76.42], ["était", 76.46, 76.67], ["vraie,", 76.71, 76.99], ["aucun", 77.02, 77.29], ["avion", 77.35, 77.52], ["ne", 77.54, 77.61], ["pourrait", 77.65, 77.87], ["voler", 77.92, 78.15], ["sur", 78.17, 78.28], ["le", 78.31, 78.37], ["dos.", 78.4, 78.58], ["Et", 78.6, 78.69], ["pourtant,", 78.73, 79.08], ["les", 79.15, 79.26], ["avions", 79.31, 79.51], ["de", 79.53, 79.59], ["voltige", 79.63, 80.03], ["le", 80.06, 80.13], ["font.", 80.19, 80.44], ["Alors,", 80.88, 81.2], ["toi,", 81.38, 81.7], ["tu", 81.82, 81.93], ["y", 81.97, 81.99], ["croyais,", 82.04, 82.37], ["à", 82.42, 82.45], ["la", 82.51, 82.57], ["théorie", 82.62, 82.87], ["du", 82.9, 82.98], ["chemin", 83.0, 83.19], ["plus", 83.21, 83.33], ["long", 83.35, 83.47], ["?", 83.52, 83.57], ["Dis-le", 83.72, 83.93], ["en", 83.96, 84.01], ["commentaire.", 84.06, 84.57], ["Et", 84.95, 85.07], ["abonne-toi", 85.09, 85.53], [":", 85.59, 85.65], ["la", 85.78, 85.86], ["prochaine", 85.9, 86.2], ["fois,", 86.23, 86.47], ["on", 86.51, 86.6], ["construit", 86.66, 86.98], ["un", 87.03, 87.08], ["pont.", 87.12, 87.54]];
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+// ---------- outils ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => ss((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const flat = c => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+const C = { sky: 0x9fd3ff, grass: 0x7cc46a, grass2: 0x5fae58, road: 0x5b6472, white: 0xf7f7f2, orange: 0xFF6B2C,
+  navy: 0x10223a, blue: 0x2f7de1, red: 0xe5484d, cloud: 0xffffff, tree: 0x3f9b4b, trunk: 0x8a5a3b, wing: 0xdfe4ea };
+
+// ================= MONDE 1 : le terrain et l'avion =================
+const world = new THREE.Scene(); world.background = new THREE.Color(C.sky); world.fog = new THREE.Fog(C.sky, 180, 520);
+world.add(new THREE.HemisphereLight(0xffffff, 0x8aa07a, 2.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.position.set(60, 120, 40); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, far: 400 }); world.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400, 40, 40), flat(C.grass)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+{ const p = ground.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); if (Math.abs(x) > 40) p.setZ(i, (Math.sin(x * .03) + Math.cos(y * .025)) * 6 * cl((Math.abs(x) - 40) / 80)); } ground.geometry.computeVertexNormals(); }
+world.add(ground);
+const runway = new THREE.Mesh(new THREE.BoxGeometry(24, .2, 600), flat(C.road)); runway.position.set(0, .1, -100); runway.receiveShadow = true; world.add(runway);
+for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.8, .25, 8), flat(0xffffff)); m.position.set(0, .15, 180 - i * 20); world.add(m); }
+const hash = n => { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); };
+for (let i = 0; i < 140; i++) {
+  const side = i % 2 ? 1 : -1, x = side * (30 + hash(i) * 200), z = 200 - hash(i + 9) * 600; const s = .7 + hash(i + 3) * .9;
+  const tr = new THREE.Group(); const tk = new THREE.Mesh(new THREE.CylinderGeometry(.5 * s, .6 * s, 3 * s, 5), flat(C.trunk)); tk.position.y = 1.5 * s;
+  const lf = new THREE.Mesh(new THREE.IcosahedronGeometry(3 * s, 0), flat(hash(i + 5) > .5 ? C.tree : C.grass2)); lf.position.y = 5 * s; lf.castShadow = true;
+  tr.add(tk, lf); tr.position.set(x, 0, z); world.add(tr);
+}
+const clouds = [];
+for (let i = 0; i < 26; i++) { const g = new THREE.Group(); for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(6 + hash(i * 7 + k) * 5, 1), flat(C.cloud)); b.position.set(k * 7 - 10, hash(i + k) * 3, hash(i * 3 + k) * 4); g.add(b); }
+  g.position.set((hash(i) - .5) * 500 + (hash(i) > .5 ? 60 : -60), 55 + hash(i + 1) * 45, 150 - hash(i + 2) * 600); world.add(g); clouds.push(g); }
+
+function airliner(scale = 1) {
+  const g = new THREE.Group(), wht = flat(C.white), ora = flat(C.orange), dk = flat(C.navy);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 30, 12), wht); body.rotation.x = Math.PI / 2; body.castShadow = true; g.add(body);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), wht); nose.rotation.x = -Math.PI / 2; nose.position.z = -15; g.add(nose);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(2, 7, 12), wht); tail.rotation.x = Math.PI / 2; tail.position.z = 18.5; g.add(tail);
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(2.03, 2.03, 26, 12, 1, true, Math.PI * .55, Math.PI * .25), ora); stripe.rotation.x = Math.PI / 2; g.add(stripe);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(3.2, .5, 1.2), dk); win.position.set(0, 1.1, -14.2); win.rotation.x = -.5; g.add(win);
+  const wingShape = new THREE.Shape(); wingShape.moveTo(0, 0); wingShape.lineTo(17, 6); wingShape.lineTo(17, 8.5); wingShape.lineTo(0, 7); wingShape.closePath();
+  for (const s of [1, -1]) {
+    const w = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: .5, bevelEnabled: false }), wht); w.rotation.x = Math.PI / 2; w.scale.x = s; w.position.set(s * 1.5, -.9, -4); w.castShadow = true; g.add(w);
+    const eng = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 4.5, 10), flat(0xc9ced6)); eng.rotation.x = Math.PI / 2; eng.position.set(s * 6.5, -2.4, -2.5); g.add(eng);
+    const st = new THREE.Shape(); st.moveTo(0, 0); st.lineTo(7, 2.5); st.lineTo(7, 4); st.lineTo(0, 4); st.closePath();
+    const hs = new THREE.Mesh(new THREE.ExtrudeGeometry(st, { depth: .35, bevelEnabled: false }), wht); hs.rotation.x = Math.PI / 2; hs.scale.x = s; hs.position.set(s * 1, .6, 15); g.add(hs);
+  }
+  const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.lineTo(5, 0); fs.lineTo(7, 8); fs.lineTo(4, 8); fs.closePath();
+  const fin = new THREE.Mesh(new THREE.ExtrudeGeometry(fs, { depth: .4, bevelEnabled: false }), ora); fin.rotation.y = -Math.PI / 2; fin.position.set(.2, 1.5, 15); g.add(fin);
+  for (const z of [-11, 2, 2]) { } // train d'atterrissage simplifié
+  const gearMat = flat(0x333a44); const gears = [];
+  for (const [x, z] of [[0, -11], [3, 1], [-3, 1]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, .6, 10), gearMat); w.rotation.z = Math.PI / 2; w.position.set(x, -3.4, z); g.add(w); gears.push(w);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.6, .3), gearMat); leg.position.set(x, -2.6, z); g.add(leg); gears.push(leg); }
+  const flaps = []; for (const sd of [1, -1]) { const f = new THREE.Mesh(new THREE.BoxGeometry(9, .35, 2.2), ora); const piv = new THREE.Group(); piv.position.set(sd * 9, -.9, 4.6); f.position.z = 1.1; piv.add(f); g.add(piv); flaps.push(piv); }
+  g.userData.flaps = flaps; g.userData.gears = gears; g.scale.setScalar(scale); return g;
+}
+const plane = airliner(); world.add(plane);
+const stunt = airliner(.45); stunt.traverse(o => { if (o.material && o.material.color && o.material.color.getHex() === C.white) o.material = flat(0xffd23f); }); world.add(stunt);
+const camW = new THREE.PerspectiveCamera(40, W / H, .5, 1500);
+
+// ================= MONDE 2 : la soufflerie (profil d'aile en coupe) =================
+const lab = new THREE.Scene(); lab.background = new THREE.Color(0xdff1ff);
+lab.add(new THREE.HemisphereLight(0xffffff, 0x9fb8d0, 2.6)); const l2 = new THREE.DirectionalLight(0xffffff, 1.2); l2.position.set(5, 10, 12); lab.add(l2);
+const camL = new THREE.PerspectiveCamera(32, W / H, .1, 200);
+// profil : épaisseur et cambrure variables ; angle d'attaque
+function profile(camber, thick, n = 60) {
+  const up = [], lo = [];
+  for (let i = 0; i <= n; i++) { const x = i / n, yt = thick * 5 * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1015 * x ** 4) + .012;
+    const yc = camber * (x < .4 ? (2 * .4 * x - x * x) / .16 : ((1 - .8) + 2 * .4 * x - x * x) / .36);
+    up.push([x * 6 - 3, (yc + yt) * 6]); lo.push([x * 6 - 3, (yc - yt) * 6]); }
+  return { up, lo };
+}
+const wingMat = flat(C.wing); let wingMesh = null, flapMesh = null;
+const wingGroup = new THREE.Group(); lab.add(wingGroup);
+function buildWing(camber, thick) {
+  if (wingMesh) { wingGroup.remove(wingMesh); wingMesh.geometry.dispose(); }
+  const { up, lo } = profile(camber, thick), s = new THREE.Shape(); s.moveTo(...up[0]); up.forEach(p => s.lineTo(...p)); [...lo].reverse().forEach(p => s.lineTo(...p)); s.closePath();
+  wingMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 3, bevelEnabled: false }), wingMat); wingMesh.position.z = -1.5; wingGroup.add(wingMesh); return { up, lo };
+}
+// filets d'air
+const NL = 11, NP = 160, lines = [], dots = [];
+const lineMatB = new THREE.LineBasicMaterial({ color: 0x1d5fb8, transparent: true, opacity: .9 });
+for (let k = 0; k < NL; k++) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(NP * 3), 3)); const L = new THREE.Line(g, lineMatB); lab.add(L); lines.push(L);
+  for (let d = 0; d < 6; d++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshBasicMaterial({ color: k === 5 ? C.orange : (k === 6 ? C.navy : 0x2f7de1) })); lab.add(m); dots.push({ m, k, d }); } }
+// y d'un filet : base y0, contourne le profil, puis est dévié vers le bas d'une quantité "turn"
+function streamY(x, y0, turn, prof, aoa) {
+  const ca = Math.cos(aoa), sa = Math.sin(aoa);
+  // obstacle : bosse lisse autour de la position du profil (rotation comprise)
+  const yr = -x * sa; const bump = Math.exp(-(x * x) / 7) * (y0 > yr ? .9 : -.7) * Math.exp(-Math.abs(y0 - yr) / 1.6);
+  const down = -turn * ss((x + 3) / 6) * Math.exp(-Math.abs(y0) / 3.2);
+  return y0 + bump + down;
+}
+const arrowUp = new THREE.Group(), arrowDown = new THREE.Group(), arrowW = new THREE.Group();
+function mkArrow(g, col, len) { g.clear(); const m = flat(col); const sh = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, len, 10), m); sh.position.y = len / 2; const hd = new THREE.Mesh(new THREE.ConeGeometry(.32, .7, 12), m); hd.position.y = len + .35; g.add(sh, hd); }
+mkArrow(arrowUp, C.orange, 1.6); mkArrow(arrowDown, 0x2f7de1, 1.4); mkArrow(arrowW, C.navy, 1.6); arrowDown.rotation.z = Math.PI; arrowW.rotation.z = Math.PI;
+lab.add(arrowUp, arrowDown, arrowW);
+const presTop = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.6), new THREE.MeshBasicMaterial({ color: 0x5aa8ff, transparent: true, opacity: 0, depthWrite: false })); presTop.position.set(0, 1.1, -1.6);
+const presBot = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.4), new THREE.MeshBasicMaterial({ color: 0xff6b6b, transparent: true, opacity: 0, depthWrite: false })); presBot.position.set(0, -.9, -1.6); lab.add(presTop, presBot);
+const flapG = new THREE.Group(); lab.add(flapG);
+{ const s = new THREE.Shape(); s.moveTo(0, .08); s.quadraticCurveTo(.8, .12, 1.6, -.06); s.lineTo(1.6, -.1); s.quadraticCurveTo(.8, -.08, 0, -.12); s.closePath();
+  flapMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 3, bevelEnabled: false }), flat(C.orange)); flapMesh.position.z = -1.5; flapG.add(flapMesh); }
+
+// ---------- textes ----------
+const $w = document.getElementById("word"), $l = document.getElementById("label"), $f = document.getElementById("flash"), $s = document.getElementById("step");
+const HOT = /^(faux|tonnes|vole|long|avant|planche|angle|attaque|bas|haut|Newton|courbe|pression|baisse|monte|vitesse|moteurs|kilomètres|volets|magie|dos|voltige|commentaire|abonne-toi|pont)$/i;
+const LABELS = [[1.0, 4.4, "70 tonnes", "et pourtant…"], [5.6, 7.2, "FAUX", ""], [8.6, 14.3, "chemin plus long ?", "la théorie de l'école"], [15.6, 18.4, "Il arrive avant", "l'air du dessus"],
+  [22.3, 24.9, "portance : 0", ""], [26.2, 29.0, "angle d'attaque", ""], [32.4, 35.0, "3e loi de Newton", "action = réaction"], [41.9, 45.4, "pression −  /  +", "dessus / dessous"],
+  [51.9, 55.3, "70 tonnes", "à soulever"], [60.6, 62.9, "≈ 280 km/h", "au décollage"], [65.8, 70.5, "volets", ""], [71.4, 74.9, "pas de magie", ""],
+  [78.4, 80.8, "vol sur le dos", ""], [81.8, 85.0, "tu y croyais ?", ""], [85.1, 88.0, "abonne-toi", "prochaine fois : le pont"]];
+const STEPS = [[19.8, 25.0, 1], [25.1, 35.0, 2], [35.1, 50.4, 3], [56.4, 62.9, 4], [62.9, 70.5, 5]];
+function texts(t) {
+  let w = ""; for (const [m, s, e] of MOTS) if (t >= s - .02 && t < Math.max(e + .12, s + .18)) w = m;
+  const clean = w.replace(/[.,:;!?…«»"]/g, "").replace(/^l'|^d'|^t'|^s'/i, ""); const txt = w.replace(/[,;:]$/, "");
+  $w.textContent = /^soixante-dix$/i.test(clean) ? "70" : /^quatre-vingts$/.test(clean) ? "80" : txt; $w.className = HOT.test(clean) ? "hot" : "";
+  const L = LABELS.find(([a, b]) => t >= a && t < b); if (L) { $l.innerHTML = `${L[2]}${L[3] ? `<span id="sub">${L[3]}</span>` : ""}`; const u = cl((t - L[0]) / .2); $l.style.opacity = u; $l.style.transform = `scale(${lerp(1.25, 1, ss(u))}) rotate(-2deg)`; } else $l.style.opacity = 0;
+  const S = STEPS.find(([a, b]) => t >= a && t < b); $s.style.opacity = S ? cl((t - S[0]) / .2) : 0; if (S) $s.textContent = "ÉTAPE " + S[2];
+  // flash blanc aux changements de monde
+  let f = 0; for (const c of [7.15, 18.45, 56.3, 74.85]) f = Math.max(f, 1 - Math.abs(t - c) / .22); $f.style.opacity = cl(f);
+}
+
+// ---------- état par instant ----------
+function planeAt(t) {
+  // décollage : roule 56.4 → 70.6, rotation et montée après
+  const run = cl((t - 56.4) / 14.2), z = 150 - 260 * run * run; const climb = cl((t - 69.5) / 6);
+  return { x: 0, y: 3.4 + 40 * climb * climb + (t < 56 ? 0 : 0), z: z - 120 * climb, pitch: -.18 * ss((t - 68.8) / 1.2) * (1 - .4 * climb) };
+}
+function renderWorld(t) {
+  let cam = camW, sc = world;
+  for (const g of plane.userData.gears) g.visible = t < 72;
+  const fl = seg(t, 65.0, 66.6) * (1 - seg(t, 74.0, 75.0)); for (const f of plane.userData.flaps) { f.rotation.x = .55 * fl; f.position.z = 4.6 + 1.6 * fl; }
+  stunt.visible = t >= 74.85 && t < 80.9; plane.visible = !stunt.visible || true;
+  if (t < 7.15) { // ouverture : l'avion en vol au-dessus des nuages
+    const u = t / 7.15; plane.position.set(0, 120, 40 - 30 * u); plane.rotation.set(0, 0, Math.sin(t * .6) * .05);
+    camW.position.set(lerp(-82, -64, ss(u)), lerp(130, 124, u), lerp(-20, 30, ss(u)) + 40 - 30 * u); camW.lookAt(0, 119, 34 - 30 * u);
+  } else if (t >= 56.3 && t < 74.85) { // piste, accélération, volets, décollage
+    const p = planeAt(t); plane.position.set(p.x, p.y, p.z); plane.rotation.set(p.pitch, 0, 0);
+    const u = seg(t, 56.3, 74.8); const fz = seg(t, 62.9, 64.2) * (1 - seg(t, 69.6, 70.6)); camW.position.set(lerp(lerp(-58, -70, u), -34, fz), lerp(lerp(16, 30, u), 15, fz) + p.y * .6, p.z + lerp(lerp(-36, 46, u), 24, fz)); camW.lookAt(lerp(p.x, -9, fz), p.y + lerp(1, -1, fz), p.z + lerp(-6, 4, fz));
+  } else if (t >= 74.85 && t < 80.9) { // voltige sur le dos
+    const u = (t - 74.85) / 6; plane.visible = false; stunt.position.set(lerp(-40, 40, u), 110 + Math.sin(u * 3) * 3, 0);
+    stunt.rotation.set(0, Math.PI / 2, Math.PI * ss((u - .15) / .3)); camW.position.set(0, 109, 26); camW.lookAt(stunt.position.x * .7, 110, 0);
+  } else { // fin : l'avion s'éloigne dans le ciel
+    plane.visible = true; const u = cl((t - 80.9) / 8); plane.position.set(0, 120 + 10 * u, -20 - 90 * u); plane.rotation.set(-.06, 0, Math.sin(t) * .04);
+    camW.position.set(-18 + 6 * u, 114, 30); camW.lookAt(0, 122, -20 - 90 * u);
+  }
+  clouds.forEach((c, i) => { c.position.x += 0; });
+  renderer.render(sc, cam);
+}
+let last = null;
+function renderLab(t) {
+  // paramètres du profil
+  let camber = 0, thick = .03, aoa = 0, turn = 0, showFlap = 0;
+  if (t < 18.45) { camber = .045; thick = .13; aoa = .05; turn = .5; }               // mythe : profil classique
+  else {
+    aoa = .26 * seg(t, 25.4, 27.2);                                              // étape 2 : angle
+    camber = .07 * seg(t, 35.4, 37.4); thick = lerp(.03, .12, seg(t, 35.4, 37.4)); // étape 3 : courbe
+    turn = 1.25 * seg(t, 27.2, 29.6) + 1.1 * seg(t, 37.0, 40.0);
+  }
+  const key = camber.toFixed(3) + thick.toFixed(3); if (key !== last) { buildWing(camber, thick); last = key; }
+  wingGroup.rotation.z = -aoa;
+  // filets d'air (l'écoulement défile de gauche à droite)
+  const myth = t < 18.45;
+  lines.forEach((L, k) => { const y0 = (k - 5) * .62; const a = L.geometry.attributes.position.array;
+    for (let i = 0; i < NP; i++) { const x = -8 + 16 * i / (NP - 1); a[i * 3] = x; a[i * 3 + 1] = streamY(x, y0, turn, null, aoa); a[i * 3 + 2] = 0; } L.geometry.attributes.position.needsUpdate = true; L.visible = !myth || k === 5 || k === 6; });
+  dots.forEach(({ m, k, d }) => { const y0 = (k - 5) * .62; let x;
+    if (myth) { if (k !== 5 && k !== 6) { m.visible = false; return; } m.visible = d === 0; const u = cl((t - 9.2) / 4.8);
+      // mythe : les deux arrivent ensemble ; vérité (après 14.4) : celle du dessus arrive avant
+      const truth = t > 14.4 ? cl((t - 14.6) / 3) : 0; const sp = k === 5 ? lerp(1, 1.35, truth) : 1; const uu = t > 14.4 ? cl((t - 14.6) / 3) * sp : u;
+      x = -6 + 12 * cl(uu); } else { m.visible = true; x = -8 + ((t * 2.2 + d * 16 / 6 + k * .37) % 16); }
+    m.position.set(x, streamY(x, (k === 5 && myth) ? .7 : (k === 6 && myth) ? -.7 : y0, turn, null, aoa), .02); });
+  // flèches
+  const up = seg(t, 32.2, 32.9) * (t < 50.4 ? 1 : 0), dn = seg(t, 29.2, 30.0) * (t < 50.4 ? 1 : 0), wt = seg(t, 51.8, 52.4);
+  arrowUp.visible = up > .01; arrowUp.scale.setScalar(Math.max(up, .01) * (1 + .35 * seg(t, 37.4, 40))); arrowUp.position.set(-.3, .7, .5);
+  arrowDown.visible = dn > .01; arrowDown.scale.setScalar(Math.max(dn, .01)); arrowDown.position.set(4.2, -.6, .5);
+  arrowW.visible = wt > .01; arrowW.scale.setScalar(Math.max(wt, .01) * 1.3); arrowW.position.set(-.3, -.5, .6);
+  presTop.material.opacity = .4 * seg(t, 41.6, 42.2) * (t < 50.4 ? 1 : 0); presBot.material.opacity = .4 * seg(t, 42.9, 43.5) * (t < 50.4 ? 1 : 0);
+  flapG.visible = false;
+  // caméra : lente poussée, plan qui respire
+  const z = t < 18.45 ? lerp(26, 23, seg(t, 7.2, 18.4)) : lerp(25, 21.5, seg(t, 19, 50)) + 2 * seg(t, 50.5, 55);
+  camL.position.set(Math.sin(t * .15) * 1.2, .3 + .3 * Math.sin(t * .2), z); camL.lookAt(0, -.6, 0);
+  renderer.render(lab, camL);
+}
+// volets : on revient dans la soufflerie pendant l'étape 5 ? Non : vue de l'aile sur l'avion (monde 1).
+function renderAt(t) {
+  const inLab = (t >= 7.15 && t < 56.3);
+  if (inLab) renderLab(t); else renderWorld(t);
+  texts(t);
+}
+const MAP = [[0, 0], [1.8, 2.2600000000000002], [1.83, 2.88], [2.32, 3.5100000000000002], [2.38, 3.67], [2.94, 4.13], [3.26, 4.47], [4.89, 6.7], [5.0, 7.2700000000000005], [5.69, 7.92], [5.77, 8.19], [6.37, 8.82], [6.65, 9.27], [7.7, 10.3], [7.73, 10.39], [10.03, 12.65], [10.21, 13.09], [11.26, 14.06], [11.3, 14.21], [12.61, 15.32], [12.89, 15.44], [13.39, 15.89], [13.41, 16.04], [14.13, 16.51], [14.45, 17.09], [16.25, 19.05], [16.29, 19.56], [16.67, 19.87], [16.74, 20.2], [18.29, 21.42], [18.46, 21.57], [19.69, 22.71], [19.81, 22.92], [20.72, 24.25], [20.93, 24.330000000000002], [21.62, 25.62], [21.73, 26.07], [22.61, 26.93], [22.66, 27.03], [23.27, 27.54], [23.36, 28.01], [24.01, 28.67], [24.06, 29.09], [24.89, 29.7], [25.1, 30.16], [25.68, 30.57], [25.8, 31.05], [27.14, 32.39], [27.26, 32.72], [28.16, 33.58], [28.25, 34.02], [28.71, 34.35], [28.83, 34.62], [30.16, 36.02], [30.24, 36.5], [31.81, 38.15], [31.96, 38.46], [33.06, 39.46], [33.31, 39.86], [34.85, 41.13], [35.1, 41.53], [35.74, 42.01], [35.78, 42.410000000000004], [36.73, 43.37], [36.94, 43.800000000000004], [38.36, 45.26], [38.38, 45.5], [40.36, 47.160000000000004], [40.56, 47.76], [41.35, 48.46], [41.4, 48.6], [42.32, 49.35], [42.44, 49.730000000000004], [42.97, 50.15], [43.0, 50.39], [43.55, 50.78], [44.06, 51.22], [45.83, 52.79], [46.03, 53.03], [47.64, 54.54], [47.75, 54.86], [49.69, 56.63], [50.02, 57.050000000000004], [51.03, 57.85], [51.3, 58.29], [52.71, 59.53], [52.84, 59.65], [54.45, 61.34], [54.7, 61.76], [55.93, 62.97], [56.44, 63.36], [57.19, 63.95], [57.52, 64.25], [58.14, 64.8], [58.65, 65.27], [60.01, 66.59], [60.11, 66.73], [62.32, 68.66], [62.93, 69.11], [63.63, 69.74], [63.7, 70.04], [65.04, 71.17], [65.19, 71.4], [66.21, 72.38], [66.82, 72.83], [67.78, 73.89], [67.81, 74.06], [68.45, 74.61], [68.5, 75.04], [69.36, 75.75], [69.45, 75.92], [70.33, 76.78], [70.51, 77.12], [70.98, 77.45], [71.42, 77.89], [72.01, 78.3], [72.52, 78.64], [74.71, 80.45], [74.95, 80.55], [75.34, 81.15], [75.41, 81.47], [76.99, 83.34], [77.02, 83.63], [78.58, 85.16], [78.6, 85.60000000000001], [79.08, 86.06], [79.15, 86.23], [80.44, 87.3], [80.88, 87.73], [81.2, 88.01], [81.38, 88.2], [81.7, 88.4], [81.82, 88.68], [82.37, 89.17], [82.42, 89.33], [83.57, 90.37], [83.72, 90.84], [84.57, 92.09], [84.95, 92.55], [85.65, 93.01], [85.78, 93.3], [86.47, 93.93], [86.51, 94.13], [87.54, 94.71000000000001], [88.74000000000001, 95.91000000000001]];
+function toOld(t){ for(let i=0;i<MAP.length-1;i++){ const a=MAP[i],b=MAP[i+1]; if(t<=b[1]||i===MAP.length-2) return a[0]+(t-a[1])*(b[0]-a[0])/(b[1]-a[1]); } }
+window.addEventListener("hf-seek", e => renderAt(Math.max(0,toOld(e.detail.time))));
+renderAt(0);
+</script>
+</body>
+</html>
