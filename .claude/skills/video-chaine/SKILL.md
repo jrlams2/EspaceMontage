@@ -61,6 +61,13 @@ Deux ou trois styles récurrents par thème, pour que la chaîne soit reconnaiss
 - Sous-titres incrustés en 9:16 ; texte hors des zones d'interface (haut, bas, droite).
 - Contrôle : ffprobe, images clés, son -14 LUFS, relecture des sous-titres. Export `exports/<slug>.mp4`.
 
+## 6 bis. Pack de publication (OBLIGATOIRE à chaque vidéo terminée)
+L'utilisateur publie lui-même pour l'instant. Livrer dans `exports/<slug>/` :
+- `publication.md` : 3 titres (< 60 caractères, le meilleur en premier), description YouTube (2 premières lignes accrocheuses, sources, chapitres si > 1 min), légende TikTok, 3-5 hashtags, commentaire à épingler, rappel label contenu IA.
+- `couverture.png` (1080x1920, pour Shorts/TikTok) et `couverture_16x9.png` (1280x720, pour une vidéo longue) : la meilleure image de la vidéo + 2 à 4 mots en très gros, contraste fort, rien dans les zones d'interface. Fabriquée en code (capture d'une image de la vidéo + texte), pas de génération d'image ElevenLabs (offre Creator : non disponible, testé le 2026-11-28).
+- La vidéo finale copiée à côté.
+Les textes sont écrits par Claude ; ElevenLabs ne sert qu'à la voix.
+
 ## 7. Décliner et apprendre
 - Vidéo longue ou podcast : proposer 3-5 extraits autonomes de 30-90 s, chacun avec sa propre accroche, renvoyant vers la version longue.
 - Ajouter une ligne à `chaine/journal.md`. Quand l'utilisateur donne ses statistiques (rétention, vues, abonnés gagnés), les noter et en tirer la prochaine décision.
