@@ -46,6 +46,11 @@ Courts films entièrement en code, dans un style de bibliothèque (pas pour mont
 ## Chaîne YouTube / TikTok
 Toute vidéo de la chaîne suit le skill `video-chaine`. Idées : `chaine/idees.md` ; historique et statistiques : `chaine/journal.md`.
 
+## Voix off
+- **Voix de la chaîne : « gemininotebook » (id `4FW3vRxdhYTJw7o8apma`), toujours, sauf si l'utilisateur demande d'en changer.**
+- ElevenLabs (abonnement Creator) : `scripts/voix.py --voix` liste les voix ; `scripts/voix.py projets/<slug>/voix.txt --voix-id ID` crée `voix.mp3`, `voix.timing.json` (minutage par caractère) et `voix.srt`. Clé dans `.env` (jamais dans git, jamais affichée). Annoncer le nombre de caractères avant de générer : chaque génération consomme le quota.
+- Caler sous-titres et images sur `voix.timing.json` plutôt que sur les silences.
+
 ## Son
 - Earshot (commande `earshot`, MCP) : crée des bruitages depuis une phrase et « écoute » un fichier (`earshot make "..." -o f.wav`, `earshot describe f.wav`).
 - UI SFX : 936 sons d'interface CC0 dans `.outils/uisfx/node_modules/uisfx/sounds/<pack>/<nom>.ogg`.
